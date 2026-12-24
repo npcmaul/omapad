@@ -65,6 +65,22 @@ Every note is a plain `.md` file inside folders you own.
 
 *Collapse the sidebar for a full-width canvas; click the top-left `≡` button or press `Ctrl+\` anytime to bring it back.*
 
+### 5. Live Omarchy Theme Sync (Zero Restart)
+<p align="center">
+  <img src="docs/screenshots/05-theme-catppuccin-latte.png" alt="Omapad automatically styled with Omarchy Catppuccin Latte light theme" width="445" />
+  <img src="docs/screenshots/06-theme-tokyo-night.png" alt="Omapad automatically styled with Omarchy Tokyo Night dark theme" width="445" />
+</p>
+
+*Switch your Omarchy desktop theme and Omapad re-renders its entire UI, rendered Markdown preview CSS, syntax highlighting, corner rounding, and launcher icon palette live without restarting.*
+
+| What Updates Live | Source | Mechanism |
+| --- | --- | --- |
+| Color palette & dark/light mode | `~/.local/state/omarchy/current/theme/colors.toml` | `QFileSystemWatcher` (debounced 100ms, re-armed after switch) |
+| Rendered Markdown preview CSS | Active `Backend` theme properties | Re-generates themed HTML automatically on theme change |
+| Window & dialog corner rounding | Hyprland `decoration:rounding` | Event-driven `.socket2.sock` `configreloaded` listener |
+| Desktop text scale | `org.gnome.desktop.interface` `text-scaling-factor` | `xdg-desktop-portal` Settings signal |
+| Launcher icon palette | `~/.local/share/icons/hicolor/scalable/apps/omapad.svg` | Atomic `QSaveFile` regeneration on theme change |
+
 ---
 
 ## Features
@@ -194,7 +210,7 @@ Verified locally on Omarchy Linux (`Qt 6.12.1`, Release build, zero compiler war
 | Full Qt test suite (unit, catalog, real-window UI clicks, multi-root workspace, tabs, rendered preview) | `./bin/test` | **PASS** (`138/138` passed in `42.32s`) |
 | CLI help check | `./build/omapad --help` | **PASS** |
 | Local desktop install | `cmake --install build --prefix ~/.local` | **PASS** (`1.4M` binary) |
-| Live screenshot verification | Synthetic `1240x820` captures | **PASS** (`4` feature screenshots in `docs/screenshots/`) |
+| Live screenshot verification | Synthetic `1240x820` captures | **PASS** (`6` feature & theme screenshots in `docs/screenshots/`) |
 
 ---
 
