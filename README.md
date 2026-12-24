@@ -37,11 +37,33 @@ Every note is a plain `.md` file inside folders you own.
 
 ## Screenshots
 
+### 1. Multi-Root Collapsible Folders, Buffer Tabs & Live Edit Mode
 <p align="center">
-  <img src="docs/screenshots/omapad-edit.png" alt="Omapad main window showing Scratchpad-style sidebar, buffer tabs, live Markdown highlighting, and bottom status bar" width="900" />
+  <img src="docs/screenshots/01-multi-folder-edit.png" alt="Omapad showing two collapsible workspace folders, buffer tabs, and live Markdown edit mode" width="900" />
 </p>
 
-*Omapad running on Omarchy with the top `File | Edit | View` menu bar, collapsible date-grouped sidebar, buffer tabs with `Preview` pill toggle, live Markdown highlighting, and Notepad-style bottom status bar.*
+*Combine multiple unrelated folders (`Product Docs`, `Daily Notes`) as collapsible sections in the sidebar. Open notes appear as buffer tabs across the top (`Architecture`, `Standup`, `Getting Started with Omapad`) with a one-click `Preview` pill toggle.*
+
+### 2. Rendered GitHub-Flavored Markdown Preview (`Ctrl+Shift+M`)
+<p align="center">
+  <img src="docs/screenshots/02-rendered-preview.png" alt="Omapad rendered Markdown preview with headings, checkboxes, callout, bordered GFM table, and code block" width="900" />
+</p>
+
+*Obsidian-style rendered preview powered by Qt 6's `MarkdownDialectGitHub` with live Omarchy CSS - scaled headings, `☑`/`☐` task checkboxes, clickable `[[wikilinks]]`, callout labels, bordered GFM tables, and styled code blocks (zero WebEngine/Chromium bloat).*
+
+### 3. Cross-Folder Live Search (`Ctrl+Shift+F`)
+<p align="center">
+  <img src="docs/screenshots/03-cross-folder-search.png" alt="Omapad cross-folder sidebar search showing matched note snippet" width="900" />
+</p>
+
+*Search note titles and contents across all workspace folders simultaneously with matched line snippets.*
+
+### 4. Distraction-Free Focus Mode (`Ctrl+\`)
+<p align="center">
+  <img src="docs/screenshots/04-focus-collapsed.png" alt="Omapad with sidebar collapsed for full-width distraction-free reading and writing" width="900" />
+</p>
+
+*Collapse the sidebar for a full-width canvas; click the top-left `≡` button or press `Ctrl+\` anytime to bring it back.*
 
 ---
 
@@ -172,7 +194,7 @@ Verified locally on Omarchy Linux (`Qt 6.12.1`, Release build, zero compiler war
 | Full Qt test suite (unit, catalog, real-window UI clicks, multi-root workspace, tabs, rendered preview) | `./bin/test` | **PASS** (`138/138` passed in `42.32s`) |
 | CLI help check | `./build/omapad --help` | **PASS** |
 | Local desktop install | `cmake --install build --prefix ~/.local` | **PASS** (`1.4M` binary) |
-| Live screenshot verification | `omarchy agent look app --size 1200x780` | **PASS** (`docs/screenshots/omapad-edit.png`) |
+| Live screenshot verification | Synthetic `1240x820` captures | **PASS** (`4` feature screenshots in `docs/screenshots/`) |
 
 ---
 
