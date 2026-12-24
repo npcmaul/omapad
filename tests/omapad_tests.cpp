@@ -4621,7 +4621,7 @@ private slots:
         QVERIFY(grouped.size() >= 2);
         QCOMPARE(grouped.at(0).toMap().value(QStringLiteral("isHeader")).toBool(), true);
         QCOMPARE(grouped.at(0).toMap().value(QStringLiteral("label")).toString(), QStringLiteral("Pinned"));
-        QCOMPARE(grouped.at(1).toMap().value(QStringLiteral("title")).toString(), QStringLiteral("Alpha Title"));
+        QCOMPARE(grouped.at(1).toMap().value(QStringLiteral("title")).toString(), QStringLiteral("alpha"));
 
         // Live content search finds note by body snippet.
         browser.setSearchQuery(QStringLiteral("needle"));
@@ -4634,6 +4634,15 @@ private slots:
         const QString wikiCreated = browser.openOrCreateWikiLink(QStringLiteral("Roadmap"), moved);
         QVERIFY(wikiCreated.endsWith(QStringLiteral("/Work/Roadmap.md")));
         QCOMPARE(browser.openOrCreateWikiLink(QStringLiteral("roadmap"), moved), wikiCreated);
+
+        // Renaming an open tab updates both card title and tab title to the filename stem.
+        browser.openTab(moved);
+        const QString renamedAgain = browser.renameEntry(moved, QStringLiteral("LLM Model Comparison"));
+        QVERIFY(renamedAgain.endsWith(QStringLiteral("/LLM Model Comparison.md")));
+        QCOMPARE(browser.tabState(renamedAgain).value(QStringLiteral("title")).toString(),
+                 QStringLiteral("LLM Model Comparison"));
+        QCOMPARE(browser.noteListItems().at(1).toMap().value(QStringLiteral("title")).toString(),
+                 QStringLiteral("LLM Model Comparison"));
 
         // View mode and sidebar width clamping.
         browser.setViewMode(QStringLiteral("folders"));
@@ -4725,6 +4734,9 @@ private slots:
 
         FolderBrowser browser;
         browser.setPersistSettings(false);
+        const QVariantList initialFolders = browser.workspaceFolders();
+        for (const QVariant &f : initialFolders)
+            browser.removeWorkspaceFolder(f.toMap().value(QStringLiteral("path")).toString());
         browser.setRootPath(dirA.path());
         QVERIFY(browser.addWorkspaceFolder(dirB.path()));
         QCOMPARE(browser.workspaceFolders().size(), 2);

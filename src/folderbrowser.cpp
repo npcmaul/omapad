@@ -31,16 +31,6 @@ bool isMarkdownExtension(const QString &suffix) {
         || lower == QLatin1String("mdx")
         || lower == QLatin1String("txt");
 }
-
-QString headingOrStem(const QString &firstLine, const QString &fallback) {
-    QString line = firstLine.trimmed();
-    while (line.startsWith(QLatin1Char('#')))
-        line.remove(0, 1);
-    line = line.trimmed();
-    if (!line.isEmpty())
-        return line.left(120);
-    return fallback;
-}
 } // namespace
 
 FolderBrowser::FolderBrowser(QObject *parent) : QObject(parent) {
@@ -587,9 +577,32 @@ QString FolderBrowser::renameEntry(const QString &path, const QString &newName) 
         m_expandedDirs = updated;
     }
     remapPinnedPath(canonical, newPath, isDir);
+    bool tabsChanged = false;
+    for (int i = 0; i < m_openTabs.size(); ++i) {
+        QVariantMap tab = m_openTabs.at(i).toMap();
+        const QString tabPath = tab.value(QStringLiteral("path")).toString();
+        if (!isDir && tabPath == canonical) {
+            const QFileInfo newInfo(newPath);
+            tab.insert(QStringLiteral("path"), newPath);
+            tab.insert(QStringLiteral("name"), newInfo.fileName());
+            tab.insert(QStringLiteral("title"), newInfo.completeBaseName());
+            m_openTabs[i] = tab;
+            tabsChanged = true;
+        } else if (isDir && tabPath.startsWith(canonical + QLatin1Char('/'))) {
+            const QString updatedPath = newPath + tabPath.mid(canonical.size());
+            const QFileInfo updatedInfo(updatedPath);
+            tab.insert(QStringLiteral("path"), updatedPath);
+            tab.insert(QStringLiteral("name"), updatedInfo.fileName());
+            tab.insert(QStringLiteral("title"), updatedInfo.completeBaseName());
+            m_openTabs[i] = tab;
+            tabsChanged = true;
+        }
+    }
     saveSettings();
 
     rebuildAll();
+    if (tabsChanged)
+        emit openTabsChanged();
     emit entryMoved(canonical, newPath, isDir);
     return newPath;
 }
@@ -643,9 +656,32 @@ QString FolderBrowser::moveEntry(const QString &sourcePath, const QString &targe
         m_expandedDirs = updated;
     }
     remapPinnedPath(canonicalSource, newPath, isDir);
+    bool moveTabsChanged = false;
+    for (int i = 0; i < m_openTabs.size(); ++i) {
+        QVariantMap tab = m_openTabs.at(i).toMap();
+        const QString tabPath = tab.value(QStringLiteral("path")).toString();
+        if (!isDir && tabPath == canonicalSource) {
+            const QFileInfo newInfo(newPath);
+            tab.insert(QStringLiteral("path"), newPath);
+            tab.insert(QStringLiteral("name"), newInfo.fileName());
+            tab.insert(QStringLiteral("title"), newInfo.completeBaseName());
+            m_openTabs[i] = tab;
+            moveTabsChanged = true;
+        } else if (isDir && tabPath.startsWith(canonicalSource + QLatin1Char('/'))) {
+            const QString updatedPath = newPath + tabPath.mid(canonicalSource.size());
+            const QFileInfo updatedInfo(updatedPath);
+            tab.insert(QStringLiteral("path"), updatedPath);
+            tab.insert(QStringLiteral("name"), updatedInfo.fileName());
+            tab.insert(QStringLiteral("title"), updatedInfo.completeBaseName());
+            m_openTabs[i] = tab;
+            moveTabsChanged = true;
+        }
+    }
     saveSettings();
 
     rebuildAll();
+    if (moveTabsChanged)
+        emit openTabsChanged();
     emit entryMoved(canonicalSource, newPath, isDir);
     return newPath;
 }
@@ -1059,16 +1095,8 @@ void FolderBrowser::resetWatchers(const QStringList &dirs) {
 }
 
 QString FolderBrowser::readNoteTitle(const QString &path, const QString &fallbackName) {
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
-        return fallbackName;
-    QTextStream in(&file);
-    for (int i = 0; i < 6 && !in.atEnd(); ++i) {
-        const QString line = in.readLine().trimmed();
-        if (!line.isEmpty())
-            return headingOrStem(line, fallbackName);
-    }
-    return fallbackName;
+    const QString stem = QFileInfo(path).completeBaseName();
+    return stem.isEmpty() ? fallbackName : stem;
 }
 
 QString FolderBrowser::dateBucketLabel(qint64 modifiedMs) {
