@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Omapad
+GenericName=Markdown Notes
+Comment=Fast native Markdown writing app with folder navigation
+Comment[id]=Aplikasi menulis Markdown cepat dengan navigasi folder
+Exec=omapad %f
+Icon=omapad
+Terminal=false
+Categories=Office;WordProcessor;TextEditor;
+MimeType=text/markdown;text/x-markdown;text/plain;
+Keywords=markdown;write;notes;scratchpad;folder;text;editor;
+StartupWMClass=omapad

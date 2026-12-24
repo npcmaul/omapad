@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Omapad</title>
+  <rect x="64" y="52" width="384" height="408" rx="52" fill="#23252a"/>
+  <rect x="64" y="52" width="384" height="86" rx="52" fill="#f5b82e"/>
+  <rect x="64" y="96" width="384" height="42" fill="#f5b82e"/>
+  <rect x="128" y="196" width="256" height="26" rx="13" fill="#e6e6e6" opacity="0.85"/>
+  <rect x="128" y="256" width="216" height="24" rx="12" fill="#e6e6e6" opacity="0.55"/>
+  <rect x="128" y="316" width="172" height="24" rx="12" fill="#e6e6e6" opacity="0.42"/>
+  <rect x="128" y="374" width="20" height="42" rx="10" fill="#f5b82e"/>
+</svg>
