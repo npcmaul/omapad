@@ -85,7 +85,7 @@ Every note is a plain `.md` file inside folders you own.
 
 ## Features
 
-- **Scratchpad-inspired layout:** Clean top `File | Edit | View` menu bar, collapsible sidebar (`[≡]` + `Search` + `+ New Note` + date-grouped notes), and bottom status bar (`Ln, Col`, word count, zoom `%`, line endings, encoding).
+- **Scratchpad-inspired layout:** Clean top `File | Edit | View` menu bar, collapsible & manually resizable sidebar (`150px`-`560px` drag edge with accent hover grip, always docked side-by-side with zero overlap on portrait/narrow windows), and bottom status bar (`Ln, Col`, word count, zoom `%`, line endings, encoding).
 - **Multi-root folder workspaces:** Combine multiple unrelated folders via `File -> Add Folder to Workspace...`.
   - With **1 folder**, the sidebar displays a pure date-grouped list (`Pinned`, `Today`, `Yesterday`, `Previous 7 Days`, `Previous 30 Days`, `Older`).
   - With **2+ folders**, each folder appears as a clean collapsible section header with note counts and cross-folder live search.
@@ -140,7 +140,7 @@ xargs rm < build/install_manifest.txt
 
 | Shortcut | Action |
 | --- | --- |
-| `Ctrl+\` | Toggle sidebar (floats as an overlay on narrow windows `< 720px`) |
+| `Ctrl+\` | Toggle sidebar (stays side-by-side on narrow/portrait windows with zero overlap) |
 | `Ctrl+Shift+N` | Create an instant new note (no blocking dialog) |
 | `Ctrl+Shift+F` | Focus sidebar search across all workspace folders |
 | `Ctrl+Shift+M` | Toggle rendered Markdown preview / edit mode |

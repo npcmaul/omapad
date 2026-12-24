@@ -4648,9 +4648,9 @@ private slots:
         browser.setViewMode(QStringLiteral("folders"));
         QCOMPARE(browser.viewMode(), QStringLiteral("folders"));
         browser.setSidebarWidth(50);
-        QCOMPARE(browser.sidebarWidth(), 190);
+        QCOMPARE(browser.sidebarWidth(), 150);
         browser.setSidebarWidth(900);
-        QCOMPARE(browser.sidebarWidth(), 460);
+        QCOMPARE(browser.sidebarWidth(), 560);
     }
 
     void sidebarButtonsWorkInRealWindow() {
@@ -4719,7 +4719,30 @@ private slots:
         searchInput->setProperty("text", QString());
         QTRY_VERIFY(browser.noteListItems().size() > 1);
 
-        // 5. Verify no QML warnings fired during real interaction.
+        // 5. Verify narrow/portrait window keeps sidebar side-by-side (zero overlap).
+        window->resize(600, 900);
+        QCoreApplication::processEvents();
+        QQuickItem *sidebarItem = window->findChild<QQuickItem *>(QStringLiteral("sidebar"));
+        QQuickItem *editorScroll = window->findChild<QQuickItem *>(QStringLiteral("editorScroll"));
+        QVERIFY(sidebarItem && editorScroll);
+        QQuickItem *editorPaneItem = editorScroll->parentItem();
+        QVERIFY(editorPaneItem);
+        QTRY_VERIFY(editorPaneItem->x() >= sidebarItem->width() - 1.0);
+        window->resize(1200, 800);
+        QCoreApplication::processEvents();
+
+        // 6. Verify dragging the sidebar edge resizes width interactively.
+        QQuickItem *handle = window->findChild<QQuickItem *>(QStringLiteral("sidebarResizeHandle"));
+        QVERIFY(handle);
+        const int beforeWidth = browser.sidebarWidth();
+        const QPoint start = handle->mapToScene(QPointF(handle->width() / 2.0, 200.0)).toPoint();
+        QTest::mousePress(window.get(), Qt::LeftButton, Qt::NoModifier, start);
+        QTest::mouseMove(window.get(), start + QPoint(60, 0));
+        QTest::mouseRelease(window.get(), Qt::LeftButton, Qt::NoModifier, start + QPoint(60, 0));
+        QCoreApplication::processEvents();
+        QTRY_VERIFY(browser.sidebarWidth() > beforeWidth);
+
+        // 7. Verify no QML warnings fired during real interaction.
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join(QLatin1Char('\n'))));
     }
 

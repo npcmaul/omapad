@@ -2,6 +2,13 @@
 
 All notable changes to Omapad are documented in this file.
 
+## v0.1.1 - 2026-12-24
+
+### Fixed
+- **Sidebar overlap on narrow/portrait windows:** Removed overlay floating mode so the sidebar and editor always dock side-by-side (`editorPane.anchors.left: sidebar.right`), adapting sidebar width automatically to any desktop orientation or split tile.
+- **Wayland-safe manual sidebar resizing:** Replaced `mapToGlobal()` with window-local `mapToItem()` coordinates on a wider `10px` drag grip (`150px`-`560px` range) with an accent hover/drag highlight.
+- **Filename-based note titles:** Sidebar cards and open buffer tabs now always use the filename stem (and update immediately on rename/move) instead of the first line inside the note.
+
 ## v0.1.0 - 2026-12-24
 
 Initial public release of Omapad, forked from `omacom/omawrite` with a `waterrmalann/scratchpad`-inspired layout and live Omarchy integration.

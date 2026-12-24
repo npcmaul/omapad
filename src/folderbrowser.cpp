@@ -68,7 +68,7 @@ void FolderBrowser::setSidebarOpen(bool open) {
 }
 
 void FolderBrowser::setSidebarWidth(int width) {
-    const int clamped = qBound(190, width, 460);
+    const int clamped = qBound(150, width, 560);
     if (m_sidebarWidth == clamped)
         return;
     m_sidebarWidth = clamped;

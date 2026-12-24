@@ -62,38 +62,51 @@ Rectangle {
     color: panelColor
     clip: true
 
-    // Right border divider
+    // Right border divider (highlights with accent color when hovering/dragging resize handle)
     Rectangle {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        width: 1
-        color: sidebar.dividerColor
+        width: (resizeHover.hovered || resizeHandle.pressed) ? 2 : 1
+        color: (resizeHover.hovered || resizeHandle.pressed)
+               ? sidebar.accentColor
+               : sidebar.dividerColor
+        Behavior on color { ColorAnimation { duration: 100 } }
+        z: 11
     }
 
-    // 1:1 resizable drag handle along the right edge
+    // 1:1 Wayland-safe resizable drag handle along the right edge
     MouseArea {
         id: resizeHandle
+        objectName: "sidebarResizeHandle"
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        width: 6
-        z: 10
-        visible: !sidebar.overlayMode && sidebar.browser !== null
+        width: 10
+        z: 12
+        visible: sidebar.browser !== null
+        hoverEnabled: true
         cursorShape: Qt.SizeHorCursor
-        property real startGlobalX: 0
+        property real startSceneX: 0
         property int startWidth: 260
 
+        HoverHandler { id: resizeHover }
+
         onPressed: function(mouse) {
-            startGlobalX = mapToGlobal(mouse.x, 0).x;
-            startWidth = sidebar.browser.sidebarWidth;
+            const target = sidebar.parent ? sidebar.parent : sidebar;
+            startSceneX = mapToItem(target, mouse.x, 0).x;
+            startWidth = sidebar.width;
         }
         onPositionChanged: function(mouse) {
-            if (!pressed)
+            if (!pressed || !sidebar.browser)
                 return;
-            const delta = mapToGlobal(mouse.x, 0).x - startGlobalX;
+            const target = sidebar.parent ? sidebar.parent : sidebar;
+            const currentX = mapToItem(target, mouse.x, 0).x;
+            const delta = currentX - startSceneX;
             const mirrored = Qt.application.layoutDirection === Qt.RightToLeft;
-            sidebar.browser.setSidebarWidth(startWidth + (mirrored ? -delta : delta));
+            const scale = Math.max(0.5, sidebar.textScale);
+            const rawWidth = Math.round((startWidth + (mirrored ? -delta : delta)) / scale);
+            sidebar.browser.setSidebarWidth(rawWidth);
         }
     }
 

@@ -799,16 +799,16 @@ ApplicationWindow {
         Sidebar {
             id: sidebar
             objectName: "sidebar"
-            z: win.narrowWindow ? 20 : 1
+            z: 2
             anchors.left: parent.left
             anchors.top: topMenuBar.bottom
             anchors.bottom: parent.bottom
             width: (win.hasFolderBrowser && folderBrowser.sidebarOpen)
                    ? Math.min(win.scaledSize(folderBrowser.sidebarWidth),
-                              Math.max(0, Math.floor(parent.width * (win.narrowWindow ? 0.78 : 0.45))))
+                              Math.max(150, Math.floor(parent.width * 0.42)))
                    : 0
             visible: width > 0
-            overlayMode: win.narrowWindow
+            overlayMode: false
             browser: win.hasFolderBrowser ? folderBrowser : null
             activeFilePath: win.activeLocalFilePath
             darkMode: win.darkMode
@@ -833,8 +833,6 @@ ApplicationWindow {
             onFileSelected: function(path) {
                 if (win.hasFolderBrowser) {
                     win.requestOpen(folderBrowser.urlForPath(path));
-                    if (win.narrowWindow)
-                        folderBrowser.setSidebarOpen(false);
                     editor.forceActiveFocus();
                 }
             }
@@ -846,8 +844,6 @@ ApplicationWindow {
                 if (created.length > 0) {
                     win.requestOpen(folderBrowser.urlForPath(created));
                     editor.cursorPosition = editor.length;
-                    if (win.narrowWindow)
-                        folderBrowser.setSidebarOpen(false);
                     editor.forceActiveFocus();
                 } else if (folderBrowser.lastError.length > 0) {
                     backend.setStatus(folderBrowser.lastError);
@@ -861,8 +857,7 @@ ApplicationWindow {
                 if (created.length > 0) {
                     win.requestOpen(folderBrowser.urlForPath(created));
                     editor.cursorPosition = editor.length;
-                    if (win.narrowWindow)
-                        folderBrowser.setSidebarOpen(false);
+                    editor.forceActiveFocus();
                     editor.forceActiveFocus();
                 } else if (folderBrowser.lastError.length > 0) {
                     backend.setStatus(folderBrowser.lastError);
@@ -893,7 +888,7 @@ ApplicationWindow {
 
         Item {
             id: editorPane
-            anchors.left: win.narrowWindow ? parent.left : sidebar.right
+            anchors.left: sidebar.right
             anchors.right: parent.right
             anchors.top: topMenuBar.bottom
             anchors.bottom: parent.bottom
