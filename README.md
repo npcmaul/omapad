@@ -230,3 +230,11 @@ Omapad is released under the **MIT License**. See [LICENSE](LICENSE) for full te
 - **Upstream codebase & safety engineering:** Forked from **[omacom/omawrite](https://github.com/omacom/omawrite)** (MIT License) - core Qt 6 editor, `QTextDocument` round-trip handling, auto-save, crash recovery, portal file chooser, Omarchy theme/language sync, and bundled IBM Plex Mono font (SIL OFL 1.1, copyright IBM Corp.).
 - **UX & layout inspiration:** Designed after **[waterrmalann/scratchpad](https://github.com/waterrmalann/scratchpad)** (MIT License) - clean menu bar, `[≡ Search]` + `[+ New Note]` date-grouped sidebar, pinned notes, wikilink navigation, and Notepad-style status bar.
 - **Desktop ecosystem:** Built for **[Omarchy](https://omarchy.org/)**.
+
+---
+
+## Disclaimer
+
+- Omapad is an **independent, community-maintained project** and is **not** affiliated with, endorsed by, or officially supported by Omacom / Omarchy or the author of `waterrmalann/scratchpad`.
+- This software is provided **"as is"**, without warranty of any kind, express or implied, under the terms of the [MIT License](LICENSE).
+- Although Omapad inherits atomic saves and recovery snapshots from Omawrite, always keep backups or Git version control for critical notes.
